@@ -109,7 +109,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                 crossAxisCount: 2,
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
-                childAspectRatio: 0.58,
+                childAspectRatio: 0.52,
               ),
             ),
           ),
@@ -215,10 +215,7 @@ class _ProductCard extends StatelessWidget {
                 PositionedDirectional(
                   bottom: 0,
                   start: 0,
-                  child: IconButton.filled(
-                    onPressed: () => cartCount.value++,
-                    icon: const Icon(Icons.add),
-                  ),
+                  child: CartQuantityControls(product: p),
                 ),
               ],
             ),
@@ -231,6 +228,14 @@ class _ProductCard extends StatelessWidget {
           Text(
             '${p.packQty} كيس - ${p.bagPrice.toStringAsFixed(2)} ج.م للكيس',
             style: const TextStyle(fontSize: 11, color: Colors.black54),
+          ),
+          Text(
+            'تكسب ${formatMoney(p.cartonMargin)} في الكرتونة',
+            style: const TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF2E7D32),
+            ),
           ),
           const SizedBox(height: 4),
           Text(

@@ -12,6 +12,9 @@ Future<void> openChips(WidgetTester tester) async {
 }
 
 void main() {
+  setUp(() => cart.clear());
+  tearDown(() => cart.clear());
+
   testWidgets('صفحة القسم تعرض الشركات والمنتجات', (tester) async {
     await openChips(tester);
 
@@ -29,13 +32,16 @@ void main() {
     expect(find.text('زيووو أراميش بافس بطعم الطماطم'), findsOneWidget);
   });
 
-  testWidgets('زرار + يزوّد عدّاد السلة', (tester) async {
-    cartCount.value = 0;
+  testWidgets('زرار + بيضيف كرتونة للسلة وبيعرض مكسب الكرتونة',
+      (tester) async {
     await openChips(tester);
+
+    expect(find.text('تكسب 9.00 ج.م في الكرتونة'), findsWidgets);
 
     await tester.tap(find.byIcon(Icons.add).first);
     await tester.pump();
 
-    expect(cartCount.value, 1);
+    expect(cart.totalCartons, 1);
+    expect(cart.items.single.quantity, 1);
   });
 }
